@@ -1,0 +1,328 @@
+.sp-hero {
+  --hero-ink: #071d2e;
+  --hero-white: #f8f8f3;
+  --hero-mint: #c9e0c5;
+  --hero-line: rgb(223 239 233 / 19%);
+  position: relative;
+  isolation: isolate;
+  background: var(--hero-ink);
+  color: var(--hero-white);
+  padding-block: clamp(24px, 3.5vw, 52px) 24px;
+}
+
+.sp-hero__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  min-height: clamp(485px, 42vw, 650px);
+}
+
+.sp-hero__copy {
+  align-self: center;
+  padding-block: 36px 40px;
+  max-width: min(57%, 670px);
+}
+
+.sp-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(19px, 2.4vw, 32px);
+  color: var(--hero-mint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sp-hero__eyebrow span {
+  width: 22px;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+}
+
+.sp-hero h1 {
+  color: var(--hero-white);
+  font-size: clamp(3.15rem, 5.8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.071em;
+}
+
+.sp-hero h1 em {
+  display: block;
+  margin-top: 0.09em;
+  color: var(--hero-mint);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.064em;
+}
+
+.sp-hero__description {
+  max-width: 420px;
+  min-block-size: 4.95em;
+  margin-top: clamp(20px, 2.4vw, 34px);
+  color: #c6d3d9;
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.65;
+}
+
+.sp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 2.8vw, 38px);
+}
+
+.sp-hero__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.sp-hero__primary {
+  background: var(--hero-mint);
+  color: var(--hero-ink);
+}
+
+.sp-hero__primary:hover {
+  background: #e3f2dc;
+}
+
+.sp-hero__actions .sp-hero__secondary {
+  border-color: var(--hero-line);
+  background: rgb(7 29 46 / 76%);
+}
+
+.sp-hero__actions .sp-hero__secondary:hover {
+  background: #1d3443;
+  border-color: var(--hero-mint);
+}
+
+.sp-hero__actions svg,
+.sp-hero__claims svg {
+  flex: none;
+  transition: transform 200ms ease;
+}
+
+.sp-hero__actions a:hover svg,
+.sp-hero__claims:hover svg {
+  transform: translateX(3px);
+}
+
+.sp-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sp-hero__backdrop::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(4 16 30 / 83%), rgb(4 16 30 / 58%) 37%, transparent 76%),
+    linear-gradient(0deg, rgb(7 29 46 / 94%), transparent 38%);
+}
+
+.sp-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 650ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sp-hero__image[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sp-hero__description span {
+  display: block;
+  animation: sp-hero-reveal 260ms ease-out both;
+}
+
+.sp-hero__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--hero-line);
+}
+
+.sp-hero__options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(10px, 2vw, 30px);
+}
+
+.sp-hero__options button {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 2px 2px 4px;
+  color: #c6d3d9;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.sp-hero__options button::after {
+  position: absolute;
+  inset: auto 0 1px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.sp-hero__options button:is(:hover, [aria-pressed="true"]) {
+  color: var(--hero-mint);
+}
+
+.sp-hero__options button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.sp-hero__playback {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hero-line);
+  border-radius: 50%;
+  color: var(--hero-white);
+  transition: background-color 180ms ease;
+}
+
+.sp-hero__playback:hover {
+  background: rgb(239 248 245 / 10%);
+}
+
+.sp-hero__claims {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sp-hero__claims:hover {
+  color: var(--hero-mint);
+}
+
+.sp-hero :is(a, button):focus-visible {
+  outline: 2px solid var(--hero-white);
+  outline-offset: 3px;
+}
+
+@keyframes sp-hero-reveal {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+  .sp-hero__stage {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 850px) {
+  .sp-hero__stage {
+    min-height: 0;
+  }
+
+  .sp-hero__copy {
+    max-width: 100%;
+    padding-block: 24px clamp(170px, 35vw, 265px);
+  }
+
+  .sp-hero h1 {
+    font-size: clamp(3.05rem, 9.4vw, 5.5rem);
+  }
+
+  .sp-hero__image {
+    object-position: 72% center;
+  }
+
+  .sp-hero__image[data-scene="home"] {
+    object-position: 88% center;
+  }
+
+  .sp-hero__backdrop::after {
+    background:
+      linear-gradient(180deg, rgb(5 19 34 / 96%), rgb(5 19 34 / 72%) 49%, transparent 76%),
+      linear-gradient(0deg, #071d2e, rgb(7 29 46 / 24%) 19%, transparent 36%);
+  }
+}
+
+@media (max-width: 460px) {
+  .sp-hero h1 {
+    font-size: clamp(2.65rem, 11.6vw, 3.05rem);
+  }
+
+  .sp-hero__copy {
+    padding-bottom: 188px;
+  }
+
+  .sp-hero__actions a {
+    padding-inline: 11px;
+    font-size: 0.8rem;
+    gap: 7px;
+  }
+
+  .sp-hero__controls {
+    gap: 4px 10px;
+  }
+
+  .sp-hero__options {
+    gap: 8px;
+  }
+
+  .sp-hero__options button,
+  .sp-hero__claims {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .sp-hero__description {
+    min-block-size: 6.6em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-hero *,
+  .sp-hero *::before,
+  .sp-hero *::after {
+    animation: none;
+    transition: none;
+  }
+}

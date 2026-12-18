@@ -1,0 +1,48 @@
+.sp-route:focus {
+  outline: none;
+}
+
+::view-transition-group(root),
+::view-transition-group(sp-header) {
+  animation: none;
+}
+
+::view-transition-group(sp-header) {
+  z-index: 1;
+}
+
+::view-transition-old(sp-header) {
+  display: none;
+}
+
+::view-transition-new(sp-header) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.38, 0.05, 0.48, 0.92);
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root) {
+  animation-name: sp-route-exit;
+}
+
+::view-transition-new(root) {
+  animation-name: sp-route-reveal;
+}
+
+@keyframes sp-route-exit {
+  to {
+    transform: translateY(-30vh) scale(0.8);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sp-route-reveal {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
